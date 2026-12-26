@@ -6,7 +6,19 @@ files to PDF before embedding them when referenced as images in markdown.
 
 ## Usage
 
-Make sure that you have the following command line tools in your `PATH`
+With [`nix`](https://nixos.org), everything but TeX comes along:
+
+```sh
+nix shell github:tfc/pandoc-drawio-filter nixpkgs#pandoc
+```
+
+Without `nix`, install the python package:
+
+```sh
+pipx install git+https://github.com/tfc/pandoc-drawio-filter
+```
+
+and make sure that you have the following command line tools in your `PATH`
 environment:
 
 - [`drawio`](https://github.com/jgraph/drawio-desktop)
@@ -27,11 +39,16 @@ Then, run pandoc like this:
 pandoc -F pandoc-drawio my-document.md -o my-document.pdf
 ```
 
-## Python Package Management
+## Development
 
-I currently only use the [`nix`](https://nixos.org) package manager for
-everything.
-It may be the case that the `setup.py` can be easily extended in order to upload
-the package to the usual python package infrastructure.
-I am happy to accept pull requests as i have neither the expertise nor the
-bandwidth.
+```sh
+nix develop      # shell with all dependencies, also available via direnv
+pytest           # run the unit tests
+ruff check       # lint
+ty check         # type check
+nix fmt          # format and lint everything
+nix flake check  # everything that the CI checks
+```
+
+On Linux, `nix flake check` also builds the [example document](./example) with
+the real `drawio`.

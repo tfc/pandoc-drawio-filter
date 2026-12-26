@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pandoc-drawio-filter"
+version = "1.2"
+description = "Pandoc filter that converts *.drawio images to PDF"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Jacek Galowicz" }]
+requires-python = ">=3.10"
+keywords = ["pandoc", "drawio", "filter", "markdown", "pdf"]
+classifiers = [
+  "Environment :: Console",
+  "Programming Language :: Python :: 3",
+  "Topic :: Text Processing :: Filters",
+]
+dependencies = ["pandocfilters"]
+
+[project.scripts]
+pandoc-drawio = "pandoc_drawio_filter.pandoc_drawio_filter:main"
+
+[project.urls]
+Homepage = "https://github.com/tfc/pandoc-drawio-filter"
+Issues = "https://github.com/tfc/pandoc-drawio-filter/issues"
+
+[dependency-groups]
+dev = ["pytest", "ruff", "ty"]
+
+[tool.setuptools]
+packages = ["pandoc_drawio_filter"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+
+[tool.ruff.lint]
+select = ["ANN", "B", "E", "F", "I", "SIM", "UP", "W"]
+# The pandoc AST is arbitrary JSON.
+ignore = ["ANN401"]

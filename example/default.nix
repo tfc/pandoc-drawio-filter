@@ -1,18 +1,20 @@
-{ runCommand
-, pandoc
-, pandoc-drawio-filter
-, texlive
+{
+  runCommand,
+  pandoc,
+  pandoc-drawio-filter,
+  texliveSmall,
 }:
-let
-  env = {
+
+runCommand "example.pdf"
+  {
     nativeBuildInputs = [
       pandoc
       pandoc-drawio-filter
-      texlive.combined.scheme-tetex
+      texliveSmall
     ];
-  };
-in
-runCommand "example.pdf" env ''
-  cp ${./.}/* .
-  pandoc -F pandoc-drawio example.md -o $out
-''
+  }
+  # pandoc only warns when it cannot find an image, so a failed conversion would go unnoticed.
+  ''
+    cp ${./.}/* .
+    pandoc --fail-if-warnings -F pandoc-drawio example.md -o $out
+  ''
