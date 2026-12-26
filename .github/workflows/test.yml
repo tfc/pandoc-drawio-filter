@@ -10,4 +10,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: cachix/install-nix-action@v32
+      # Ubuntu's AppArmor blocks unprivileged user namespaces, without which
+      # Electron's sandbox (and therefore drawio) aborts at startup.
+      - run: sudo sysctl -w kernel.apparmor_restrict_unprivileged_userns=0
       - run: nix flake check -L
